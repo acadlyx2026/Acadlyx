@@ -55,19 +55,25 @@ def create_app():
     app = Flask(__name__)
 
     # --------------------------------------------------
-    # CORS CONFIGURATION
-    # Local development + Acadlyx mobile Dev Tunnel
+    # ALLOWED FRONTEND ORIGINS
+    # --------------------------------------------------
+
+    allowed_origins = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://l2kxq8q2-5173.inc1.devtunnels.ms",
+        "https://acadlyx.pages.dev",
+    ]
+
+    # --------------------------------------------------
+    # FLASK CORS CONFIGURATION
     # --------------------------------------------------
 
     CORS(
         app,
         resources={
             r"/*": {
-                "origins": [
-                    "http://localhost:5173",
-                    "http://127.0.0.1:5173",
-                    "https://l2kxq8q2-5173.inc1.devtunnels.ms",
-                ],
+                "origins": allowed_origins,
                 "methods": [
                     "GET",
                     "POST",
@@ -103,11 +109,7 @@ def create_app():
 
     socketio.init_app(
         app,
-        cors_allowed_origins=[
-            "http://localhost:5173",
-            "http://127.0.0.1:5173",
-            "https://l2kxq8q2-5173.inc1.devtunnels.ms",
-        ],
+        cors_allowed_origins=allowed_origins,
         async_mode="threading",
     )
 
